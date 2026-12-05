@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloverly Lucky Bloom</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf3;--cd:#fff;--tx:#4a3f55;--mu:#8a7f94;--pk:#f4a9c6;--pk2:#fde6ee;--lv:#b9a2ea;--lv2:#efe8fb;--gr:#c4e8cd;--gt:#2f7a47;--ln:#eadff0;--bad:#c9467a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f1a26;--cd:#2a2333;--tx:#f3ecf8;--mu:#b5a9c2;--pk2:#4a2a3a;--lv2:#35294d;--ln:#443a55;--gr:#27402f;--gt:#9be0b0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f1a26;--cd:#2a2333;--tx:#f3ecf8;--mu:#b5a9c2;--pk2:#4a2a3a;--lv2:#35294d;--ln:#443a55;--gr:#27402f;--gt:#9be0b0}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Mali,"Noto Sans Thai",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+[hidden]{display:none!important}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--pk2);border-bottom:2px dashed var(--pk)}
+.lg{display:flex;gap:10px;align-items:center}.lg>span{font-size:28px}.lg b{display:block;line-height:1.1}.lg small{color:var(--mu)}
+a.line{background:#06c755;color:#fff;text-decoration:none;border-radius:20px;padding:6px 14px;font-weight:600}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border:1.5px solid var(--ln);background:var(--cd);border-radius:12px;padding:0 12px}
+nav button{white-space:nowrap;border-radius:20px}nav .on{background:var(--lv);color:#fff;border-color:var(--lv)}nav .soon{color:var(--mu);border-style:dashed}
+.note{margin:0 14px;padding:6px 12px;background:var(--lv2);border-radius:12px;font-size:13px;color:var(--mu)}
+main{padding:10px 14px 40px;max-width:1200px;margin:auto}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tb input[type=search]{flex:1 1 200px;min-height:42px;border:1.5px solid var(--ln);border-radius:14px;padding:0 12px;background:var(--cd)}
+.tb select{min-height:42px;border-radius:12px;border:1.5px solid var(--ln);background:var(--cd);padding:0 8px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.cats button{white-space:nowrap;border-radius:20px;min-height:36px}.cats .on{background:var(--pk);border-color:var(--pk);color:#4a1d33}
+#grid,.gp{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{display:flex;flex-direction:column;gap:4px;background:var(--cd);border:1.5px solid var(--ln);border-radius:18px;padding:10px}
+.card .em{font-size:40px;text-align:center;background:var(--lv2);border-radius:14px;padding:4px}
+.card small{color:var(--mu);font-size:12px;line-height:1.3}.pr{font-weight:600;color:var(--bad)}
+.bd{align-self:flex-start;font-size:12px;border-radius:10px;padding:1px 8px}.g{background:var(--gr);color:var(--gt)}.w{background:#ffe9b8;color:#8a5a00}.x{background:var(--ln);color:var(--mu)}
+.chips{display:flex;flex-direction:column;gap:4px;margin-top:4px}.chip{min-height:34px;font-size:12px;text-align:left;border-radius:10px;padding:2px 8px}.chip.on{background:var(--pk2);border-color:var(--pk)}
+.qty{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:auto;padding-top:6px}.qty button{padding:0;min-height:38px}.qty input{width:100%;min-width:0;text-align:center;border:1.5px solid var(--ln);border-radius:10px;background:var(--cd)}
+.tot{font-size:13px;min-height:20px}.add,.pri{background:var(--pk);border-color:var(--pk);color:#4a1d33;font-weight:600;min-height:44px}
+.ask,.ask2{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;border:1.5px dashed var(--ln);border-radius:12px;background:var(--cd);color:var(--mu);min-height:34px;font-size:12px;padding:2px 8px}.ask{margin-top:6px}.ask2{min-height:44px;font-size:14px}.sv{background:var(--cd);border:1.5px solid var(--ln);border-radius:18px;padding:12px;margin-bottom:10px}.sv h3,main>h3{margin:0 0 6px}.sv ul,.sv ol{margin:4px 0;padding-left:22px}.sv small{display:block;color:var(--mu);margin-top:2px}.card .s{margin-top:auto}.ask.z{margin-top:auto}.empty{text-align:center;padding:40px 10px;color:var(--mu)}
+.ln2{display:flex;gap:8px;align-items:center;background:var(--cd);border:1.5px solid var(--ln);border-radius:14px;padding:8px;margin-bottom:8px}.ln2 .e{font-size:28px}.ln2 .m{flex:1;min-width:0}.ln2 small{display:block;color:var(--mu)}
+.st{display:flex;gap:6px;align-items:center}.st button{width:36px;padding:0}.x1{color:var(--bad)}
+.sum{background:var(--lv2);border-radius:14px;padding:10px;margin:10px 0;font-weight:600}
+textarea{width:100%;border:1.5px solid var(--ln);border-radius:14px;padding:8px;background:var(--cd);margin-top:8px}#ta{height:200px;font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts>*{flex:1 1 140px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.green{background:#06c755;color:#fff;border-radius:12px;min-height:44px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%;text-align:center}#toast.on{opacity:1}
+</style></head><body>
+<header><div class="lg"><span>🍀</span><div><b>Cloverly Lucky Bloom</b><small>โคเวอร์รี่ ลักกี้บูม ✦</small></div></div><a class="line" href="https://line.me/R/ti/p/@745fnikw" target="_blank" rel="noopener">LINE</a></header>
+<nav id="nav"></nav>
+<p class="note">✦ ราคา สต็อก และแพ็กเป็นข้อมูลตัวอย่าง รอร้านยืนยัน · รับสินค้าที่ฟาร์มตามนัดหมาย ✦</p>
+<main id="shop">
+<div class="tb"><input type="search" id="q" placeholder="ค้นหาชื่อสินค้า"><select id="so"><option value="ft">สินค้าแนะนำ</option><option value="pa">ราคาต่ำ-สูง</option><option value="pd">ราคาสูง-ต่ำ</option><option value="nm">ชื่อ ก-ฮ</option></select><label><input type="checkbox" id="av"> เฉพาะที่พร้อมจำหน่าย</label><button id="clr">ล้างตัวกรอง</button></div>
+<div class="cats" id="cats"></div><div id="grid"></div></main>
+<main id="cartv" hidden></main>
+<main id="pg" hidden></main>
+<div id="toast"></div>
+<script>
+const CATS=["พืชผล","ผัก","ผลไม้","ผลผลิตจากสัตว์","วัตถุดิบ","อาหารและผลิตภัณฑ์","อุปกรณ์และวัสดุอัปเกรด"],PN=["แพ็กเล็ก","แพ็กกลาง","แพ็กใหญ่","แพ็กพิเศษ"],LINE="@745fnikw";
+// ข้อมูลตัวอย่าง: [id,ไทย,อังกฤษ,หมวด,อีโมจิ,ราคา/หน่วย,หน่วย,สต็อก,เปิดขาย,แนะนำ,[[จำนวนแพ็ก,ราคาแพ็ก],...]]
+const P=[
+["wheat","ข้าวสาลี","Wheat",0,"🌾",1,"ชิ้น",500,1,1,[[10,9],[50,40],[100,75]]],
+["corn","ข้าวโพด","Corn",0,"🌽",1,"ชิ้น",320,1,1,[[10,9],[50,40]]],
+["soy","ถั่วเหลือง","Soybean",0,"🫘",1,"ชิ้น",150,1,0],
+["cane","อ้อย","Sugarcane",0,"🎋",1.5,"ชิ้น",80,1,0],
+["carrot","แครอท","Carrot",1,"🥕",1,"ชิ้น",200,1,0,[[10,9],[50,42]]],
+["pumpkin","ฟักทอง","Pumpkin",1,"🎃",2,"ชิ้น",60,1,0],
+["tomato","มะเขือเทศ","Tomato",1,"🍅",2,"ชิ้น",15,1,0],
+["potato","มันฝรั่ง","Potato",1,"🥔",2,"ชิ้น",90,1,0],
+["chili","พริก","Chili Pepper",1,"🌶️",2,"ชิ้น",40,1,0],
+["apple","แอปเปิล","Apple",2,"🍎",3,"ชิ้น",100,1,1,[[10,27],[50,125]]],
+["cherry","เชอร์รี","Cherry",2,"🍒",3,"ชิ้น",70,1,0],
+["blueb","บลูเบอร์รี","Blueberry",2,"🫐",3,"ชิ้น",0,1,0],
+["blackb","แบล็กเบอร์รี","Blackberry",2,"🍇",3,"ชิ้น",45,1,0],
+["egg","ไข่","Egg",3,"🥚",2,"ชิ้น",260,1,1,[[10,18],[50,85]]],
+["milk","นม","Milk",3,"🥛",2,"ชิ้น",180,1,0],
+["bacon","เบคอน","Bacon",3,"🥓",3,"ชิ้น",75,1,0],
+["wool","ขนแกะ","Wool",3,"🐑",3,"ชิ้น",50,0,0],
+["sugar","น้ำตาล","Sugar",4,"🍬",3,"ชิ้น",120,1,0],
+["cream","ครีม","Cream",4,"🍦",4,"ชิ้น",90,1,1,[[10,36]]],
+["butter","เนย","Butter",4,"🧈",4,"ชิ้น",110,1,0],
+["cheese","ชีส","Cheese",4,"🧀",5,"ชิ้น",65,1,0],
+["cloth","ผ้าฝ้าย","Cotton Fabric",4,"🧵",5,"ชิ้น",40,1,0],
+["bread","ขนมปัง","Bread",5,"🍞",5,"ชิ้น",80,1,0],
+["cookie","คุกกี้","Cookie",5,"🍪",6,"ชิ้น",55,1,0],
+["bolt","สลักเกลียว","Bolt",6,"🔩",10,"ชิ้น",40,1,1,[[5,45],[10,85]]],
+["plank","แผ่นไม้","Plank",6,"🪵",10,"ชิ้น",40,1,0,[[5,45],[10,85]]],
+["tape","เทปกาว","Duct Tape",6,"🩹",10,"ชิ้น",30,1,0],
+["deed","โฉนดที่ดิน","Land Deed",6,"📜",15,"ชิ้น",12,1,0],
+["mallet","ค้อนไม้","Mallet",6,"🔨",15,"ชิ้น",0,1,0],
+["stake","หลักปักเขต","Marker Stake",6,"📍",15,"ชิ้น",8,1,0]];
+const it=P.map(r=>({id:r[0],th:r[1],en:r[2],cat:r[3],em:r[4],pr:r[5],un:r[6],st:r[7],ok:r[8],ft:r[9],pk:(r[10]||[]).map((p,i)=>({n:PN[i],q:p[0],p:p[1]}))}));
+// เซตสินค้าตัวอย่าง: [id,ชื่อ,อีโมจิ,[[สินค้า,จำนวน]],ราคาเซต,จำนวนเซตเหลือ,เปิดขาย]
+const SETS=[["set-farm","เซตเก็บเกี่ยวสดใส","🧺",[["wheat",50],["corn",50],["carrot",20]],90,10,1],["set-bake","เซตเบเกอรี่","🧁",[["egg",20],["milk",10],["sugar",10],["butter",5]],95,3,1],["set-barn","เซตขยายโรงนา","🛠️",[["bolt",5],["plank",5],["tape",5]],130,0,1]];
+const sp=SETS.map(r=>({id:r[0],th:r[1],en:"Set",cat:-1,em:r[2],pr:r[4],un:"เซต",st:r[5],ok:r[6],ft:0,pk:[],items:r[3]})),ALL=it.concat(sp);
+const $=(s,r=document)=>r.querySelector(s),by=id=>ALL.find(p=>p.id===id),fm=n=>+n.toFixed(2),
+per=(l,p)=>l.k<0?1:p.pk[l.k].q,up=(l,p)=>l.k<0?p.pr:p.pk[l.k].p;
+let f={q:"",c:-1,a:false,s:"ft"},view="shop",note="",tt,cf=false,cart=[];
+try{cart=JSON.parse(localStorage.getItem("clb")||"[]").filter(l=>by(l.id)&&l.n>0&&(l.k<0||by(l.id).pk[l.k]))}catch(e){}
+const sv=()=>{try{localStorage.setItem("clb",JSON.stringify(cart))}catch(e){}};
+const used=id=>cart.filter(l=>l.id===id).reduce((a,l)=>a+l.n*per(l,by(id)),0);
+const stat=p=>!p.ok?["ปิดจำหน่ายชั่วคราว","x"]:p.st<=0?["สินค้าหมด","x"]:p.st<=20?["สินค้าใกล้หมด","w"]:["พร้อมจำหน่าย","g"];
+function best(p){let b=-1,v=p.pr;p.pk.forEach((k,i)=>{if(k.p/k.q<v){v=k.p/k.q;b=i}});return b}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400)}
+function nav(){const n=cart.reduce((a,l)=>a+l.n,0);$("#nav").innerHTML=`<button data-v="shop" class="${view=="shop"?"on":""}">สินค้า</button>`+[["sv","บริการ"],["pm","โปรโมชั่น"],["hw","วิธีสั่งซื้อ"],["ct","ติดต่อร้าน"]].map(([v,t])=>`<button data-v="${v}" class="${view==v?"on":""}">${t}</button>`).join("")+`<button data-v="cart" class="${view=="cart"?"on":""}">🛒 ตะกร้า (${n})</button>`}
+function rcats(){$("#cats").innerHTML=["ทั้งหมด",...CATS].map((c,i)=>`<button data-c="${i-1}" class="${f.c==i-1?"on":""}">${c}</button>`).join("")}
+function rgrid(){const s={ft:(a,b)=>b.ft-a.ft,pa:(a,b)=>a.pr-b.pr,pd:(a,b)=>b.pr-a.pr,nm:(a,b)=>a.th.localeCompare(b.th,"th")},
+l=it.filter(p=>(f.c<0||p.cat==f.c)&&(!f.a||(p.ok&&p.st>0))&&(p.th+" "+p.en).toLowerCase().includes(f.q.trim().toLowerCase())).sort(s[f.s]);
+$("#grid").innerHTML=l.length?l.map(p=>{const[s,c]=stat(p),b=best(p),ok=p.ok&&p.st>0;
+return `<div class="card" data-id="${p.id}" data-pk="-1"><div class="em">${p.em}</div><b>${p.ft?"⭐ ":""}${p.th}</b><small>${p.en} · ${CATS[p.cat]}</small><div class="pr">${fm(p.pr)} บาท/${p.un}</div><span class="bd ${c}">${s}</span><small>คงเหลือ ${p.st} ${p.un}</small>`+
+(ok?`<div class="chips">${p.pk.length?`<button class="chip on" data-pk="-1">เลือกจำนวนเอง</button>`+p.pk.map((k,i)=>`<button class="chip" data-pk="${i}">${k.n} ${k.q} ชิ้น ${fm(k.p)}฿ (${fm(k.p/k.q)}฿/ชิ้น)${i==b?" 🍀 คุ้มสุด":""}</button>`).join(""):""}</div><div class="qty"><button data-d="-1">− 1</button><input type="number" inputmode="numeric" min="0" value="0"><button data-d="1">+ 1</button><button data-d="5">+ 5</button><button data-d="10">+ 10</button><button data-d="15">+ 15</button></div><div class="tot"></div><button class="add">เพิ่มลงตะกร้า</button>`:"")+`<a class="ask${ok?"":" z"}" href="${askUrl(p.id)}" target="_blank" rel="noopener">ถามร้าน: ซื้อจำนวนมาก/ต้องการพิเศษ</a></div>`}).join(""):`<div class="empty" style="grid-column:1/-1">ไม่พบสินค้าที่ค้นหา 🍀<br>ลองเปลี่ยนคำค้น หรือกดล้างตัวกรองค่ะ</div>`;
+document.querySelectorAll(".card .qty").forEach(q=>calc(q.closest(".card")))}
+function calc(cd){const p=by(cd.dataset.id),k=+cd.dataset.pk,pc=k<0?1:p.pk[k].q,u=k<0?p.pr:p.pk[k].p,mx=Math.max(0,Math.floor((p.st-used(p.id))/pc)),i=$("input",cd);
+let n=Math.max(0,Math.floor(+i.value||0));if(n>mx){n=mx;toast("เลือกได้ไม่เกินจำนวนคงเหลือค่ะ")}i.value=n;
+$(".tot",cd).innerHTML=`รวม <b>${fm(n*u)}</b> บาท${k>=0?` (${n*pc} ชิ้น)`:""}`;return{p,k,n,pc}}
+function add(cd){const{p,k,n,pc}=calc(cd);if(!n)return toast("เลือกจำนวนก่อนนะคะ");
+
+const l=cart.find(x=>x.id==p.id&&x.k==k);l?l.n+=n:cart.push({id:p.id,k,n});sv();nav();$("input",cd).value=0;calc(cd);toast("เพิ่มลงตะกร้าแล้ว")}
+function msg(){let n=0,t=0;const r=cart.map((l,i)=>{const p=by(l.id);n+=l.n*per(l,p);t+=l.n*up(l,p);return `${i+1}. ${p.th}${l.k<0?"":` (${p.pk[l.k].n} ${p.pk[l.k].q} ชิ้น)`} x ${l.n}`}).join("\n");
+return `Cloverly Lucky Bloom\nรายการสั่งซื้อ\n\n${r}\n\nจำนวนสินค้ารวม: ${n} ชิ้น\nยอดรวม: ${fm(t)} บาท\n\nหมายเหตุเพิ่มเติม:\n${note||"..........................."}\n\nช่องทางติดต่อ:\nLINE: ${LINE}`}
+function rcart(){const c=$("#cartv");cf=false;
+if(!cart.length){c.innerHTML=`<div class="empty">ตะกร้ายังว่างอยู่ค่ะ 🍀<br><br><button class="pri" data-v="shop">เลือกสินค้า</button></div>`;return}
+let n=0,t=0;const rows=cart.map((l,i)=>{const p=by(l.id),m=l.n*up(l,p);n+=l.n*per(l,p);t+=m;
+return `<div class="ln2"><span class="e">${p.em}</span><div class="m"><b>${p.th}</b><small>${l.k<0?"":p.pk[l.k].n+" "+p.pk[l.k].q+" ชิ้น · "}${fm(up(l,p))} บาท${l.k<0?"/ชิ้น":"/แพ็ก"}</small></div><div class="st"><button data-m="${i}" data-d="-1">−</button><b>${l.n}</b><button data-m="${i}" data-d="1">+</button></div><b>${fm(m)}฿</b><button class="x1" data-r="${i}">✕</button></div>`}).join("");
+c.innerHTML=rows+`<div class="sum">${cart.length} รายการ · ${n} ชิ้น · รวม ${fm(t)} บาท</div><textarea id="note" rows="2" placeholder="หมายเหตุเพิ่มเติม (ถ้ามี)">${note}</textarea><textarea id="ta" readonly></textarea><small style="color:var(--mu)">คัดลอกข้อความนี้ส่งให้ร้านทาง LINE แล้วรอร้านยืนยันสินค้าและนัดรับค่ะ</small>
+<div class="acts"><button class="pri" data-a="copy">คัดลอกข้อความ</button><a class="green" href="https://line.me/R/ti/p/${LINE}" target="_blank" rel="noopener">เปิด LINE</a><button data-v="shop">เลือกสินค้าต่อ</button><a class="ask2" href="${askUrl("")}" target="_blank" rel="noopener">ถามร้านเรื่องจำนวนมาก/ต้องการพิเศษ</a><button data-a="clear" id="cl">ล้างตะกร้า</button></div>`;$("#ta").value=msg()}
+function go(v){view=v;$("#shop").hidden=v!="shop";$("#cartv").hidden=v!="cart";$("#pg").hidden=v=="shop"||v=="cart";if(v=="shop")rgrid();else if(v=="cart")rcart();else $("#pg").innerHTML=PG[v]();nav();scrollTo(0,0)}
+function askUrl(id){const p=by(id),t=`สวัสดีค่ะ สนใจสอบถามเรื่อง${p?` ${p.th}`:"สินค้า"} ต้องการซื้อจำนวนมากหรือต้องการเป็นพิเศษ ขอรายละเอียดหน่อยค่ะ`;return `https://line.me/R/oaMessage/${LINE}/?${encodeURIComponent(t)}`}
+function addSet(id){const p=by(id);if(used(id)+1>p.st)return toast("เหลือไม่พอสำหรับเซตนี้ค่ะ");const l=cart.find(x=>x.id==id);l?l.n++:cart.push({id,k:-1,n:1});sv();nav();toast("เพิ่มเซตลงตะกร้าแล้ว")}
+const lu=t=>`https://line.me/R/oaMessage/${LINE}/?${encodeURIComponent(t)}`,L40=[["1M",25],["3M",55],["5M",90],["10M",185]],
+SHOP={open:null,hours:"รอร้านกำหนด",reach:"รอร้านกำหนด",queue:"รอร้านกำหนด",notice:""},
+// บริการ: [อีโมจิ,ชื่อกลุ่ม,[รายการ],หมายเหตุ,[[กลุ่มเลเวล,[[XP,ราคา]]]]]
+SV=[["🪙","บริการเกี่ยวกับเหรียญ",["บริการวนเหรียญ","บริการฝากวนเหรียญ (ต้องมีพื้นที่เก็บของว่างอย่างน้อย 100 ช่อง)"],"ราคาตามตารางของร้าน สอบถามได้เลยค่ะ"],["🏡","อัปเกรดฟาร์ม",["อัปเกรดโรงนา","อัปเกรดยุ้งฉาง","ขยายพื้นที่ฟาร์ม"]],["🎀","ตกแต่งฟาร์ม",["รับตกแต่งฟาร์ม","รับจัดพื้นที่ภายในฟาร์ม"]],["🌱","บริการเกี่ยวกับการปลูก",["รับปลูกพืช","รับปลูกต้นไม้","รับปลูกผลไม้"]],["⭐","บริการเพิ่มเลเวล",["เพิ่มเลเวลตามกลุ่มราคา"],"ราคาตัวอย่าง รอร้านยืนยันการจัดกลุ่ม",[["เลเวล 11-24",[["100K",15],["300K",35],["500K",60],["1M",80]]],["เลเวล 25-39",[["100K",10],["300K",25],["500K",40],["1M",65],["3M",125]]],["เลเวล 40-58",L40],["เลเวล 59 ขึ้นไป",L40]]],["🚚","รับทำออเดอร์",["ออเดอร์รถบรรทุก","ออเดอร์เรือ"]],["📜","ทำภารกิจ",["รับทำเควสต์","รับทำภารกิจอัปเดตต่างๆ"]],["🌾","ซื้อขายฟาร์ม",["ขายฟาร์ม","เช่าฟาร์ม","รับซื้อฟาร์ม"],"รายละเอียดและราคาจะแจ้งภายหลัง สอบถามร้านได้ค่ะ"]];
+const svc=()=>`<h3>บริการของร้าน</h3>`+SV.map(g=>`<div class="sv"><h3>${g[0]} ${g[1]}</h3><ul>${g[2].map(s=>`<li>${s}</li>`).join("")}</ul>${(g[4]||[]).map(([n,r])=>`<small><b>${n}</b>: ${r.map(([a,b])=>a+" = "+b+"฿").join(" · ")}</small>`).join("")}${g[3]?`<small>${g[3]}</small>`:""}<div class="acts">${[["สอบถามรายละเอียด","สอบถามรายละเอียด"],["จองคิว","ขอจองคิว"],["ขอใบเสนอราคา","ขอใบเสนอราคา"]].map(([a,b])=>`<a class="ask2" href="${lu("สวัสดีค่ะ "+b+"บริการ: "+g[1])}" target="_blank" rel="noopener">${a}</a>`).join("")}</div></div>`).join(""),
+sets=()=>sp.map(p=>{const reg=p.items.reduce((a,[i,q])=>a+(by(i)?.pr||0)*q,0),[s,c]=stat(p),ok=p.ok&&p.st>0;return `<div class="card"><div class="em">${p.em}</div><b>${p.th}</b><small>${p.items.map(([i,q])=>(by(i)?.th||i)+" x "+q).join(" · ")}</small><small>ราคาปกติรวม <s>${fm(reg)}</s> บาท</small><div class="pr">ราคาเซต ${fm(p.pr)} บาท (ประหยัด ${fm(reg-p.pr)})</div><span class="bd ${c}">${s}</span><small>เหลือ ${p.st} เซต</small>${ok?`<button class="add s" data-set="${p.id}">เลือกซื้อเซตนี้</button>`:""}</div>`}).join(""),
+stb=()=>`<div class="sv"><h3>สถานะร้าน</h3><small>${SHOP.open===true?"🟢 เปิดร้าน":SHOP.open===false?"🔴 ปิดร้าน":"⏳ ยังไม่ได้ตั้งสถานะ"}</small><small>เวลาทำการ: ${SHOP.hours}</small><small>เวลาที่ติดต่อแม่ค้าได้: ${SHOP.reach}</small><small>สถานะคิวบริการ: ${SHOP.queue}</small>${SHOP.notice?`<small>📢 ${SHOP.notice}</small>`:""}</div>`,
+PG={sv:svc,pm:()=>`<h3>โปรโมชั่นและเซตสินค้า</h3><p class="note" style="margin:0 0 10px">ยังไม่มีโปรโมชั่นประจำช่วง แสดงเซตสินค้าปกติแทนค่ะ (เซตและราคาเป็นตัวอย่าง)</p><div class="gp">${sets()}</div>`,
+hw:()=>`<div class="sv"><h3>วิธีสั่งซื้อ 🍀</h3><ol>${["เลือกสินค้าที่ต้องการ","เลือกจำนวนหรือแพ็กสินค้า","เพิ่มสินค้าลงตะกร้า","ตรวจสอบรายการและยอดรวม","คัดลอกข้อความรายการสั่งซื้อ","ส่งรายการให้ร้านทาง LINE","รอร้านยืนยันสินค้าและรายละเอียดการรับสินค้า","ชำระเงินและนัดรับสินค้าตามที่ตกลง"].map(s=>`<li>${s}</li>`).join("")}</ol><small>รับสินค้าที่ฟาร์มตามนัดหมาย ไม่มีบริการจัดส่ง</small><div class="acts"><button class="pri" data-v="shop">เริ่มเลือกสินค้า</button></div></div>`,
+ct:()=>`<div class="sv"><h3>🍀 Cloverly Lucky Bloom</h3><small>โคเวอร์รี่ ลักกี้บูม</small><div class="acts"><a class="green" href="https://line.me/R/ti/p/${LINE}" target="_blank" rel="noopener">LINE: ${LINE}</a><a class="ask2" href="https://www.instagram.com/cloverly_luckybloom?dmpr=cnFqempzd2o3a2kz" target="_blank" rel="noopener">Instagram: cloverly_luckybloom</a><a class="ask2" href="https://www.facebook.com/share/1C5W4c45wW/" target="_blank" rel="noopener">Facebook: cloverly luckybloom</a></div></div>`+stb()};
+async function copy(){const t=msg();try{await navigator.clipboard.writeText(t);toast("คัดลอกแล้ว ไปวางใน LINE ได้เลยค่ะ")}catch(e){const a=$("#ta");a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}toast(ok?"คัดลอกแล้ว ไปวางใน LINE ได้เลยค่ะ":"กดค้างที่ข้อความแล้วเลือกคัดลอกค่ะ")}}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const cd=t.closest(".card"),d=t.dataset;
+if(cd&&d.d){const i=$("input",cd);i.value=(+i.value||0)+ +d.d;calc(cd)}
+else if(cd&&d.pk!==undefined){cd.dataset.pk=d.pk;cd.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===t));$("input",cd).value=0;calc(cd)}
+else if(cd&&cd.dataset.id&&t.classList.contains("add"))add(cd);
+else if(d.m!==undefined){const l=cart[+d.m],p=by(l.id),n=l.n+ +d.d;if(n<1)cart.splice(+d.m,1);else{if(d.d>0&&(used(p.id)+per(l,p)>p.st))return toast("ครบจำนวนคงเหลือแล้วค่ะ");l.n=n}sv();rcart();nav()}
+else if(d.r!==undefined){cart.splice(+d.r,1);sv();rcart();nav()}
+else if(d.set)addSet(d.set);else if(d.v)go(d.v);else if(d.soon)toast("หน้านี้เปิดให้ใช้เร็วๆ นี้ค่ะ");
+else if(d.c!==undefined){f.c=+d.c;rcats();rgrid()}
+else if(d.a=="copy")copy();
+else if(d.a=="clear"){if(!cf){cf=true;t.textContent="กดอีกครั้งเพื่อยืนยัน";return}cart=[];sv();rcart();nav()}
+else if(t.id=="clr"){f={q:"",c:-1,a:false,s:"ft"};$("#q").value="";$("#av").checked=false;$("#so").value="ft";rcats();rgrid()}});
+document.addEventListener("change",e=>{const t=e.target,cd=t.closest(".card");if(cd&&t.type=="number")calc(cd);if(t.id=="av"){f.a=t.checked;rgrid()}if(t.id=="so"){f.s=t.value;rgrid()}});
+document.addEventListener("input",e=>{const t=e.target;if(t.id=="q"){f.q=t.value;rgrid()}if(t.id=="note"){note=t.value;$("#ta").value=msg()}});
+const SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ39YXf2ZqPEmyYMo_lm78alCkEOm4PiiPnQPsDRW-xdh7X8E1tJXVWbRJf-5-69tv8U8pKOOOSVt-P/pub?gid=0&single=true&output=csv"; // วางลิงก์ CSV จาก Google Sheets (ไฟล์ > แชร์ > เผยแพร่ทางเว็บ > CSV) ไว้ในเครื่องหมายคำพูด ถ้าเว้นว่างจะใช้ข้อมูลตัวอย่างในหน้านี้
+function csv(t){const r=[];let w=[],c="",q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=h}else if(h=='"')q=true;else if(h==","){w.push(c);c=""}else if(h=="\n"||h=="\r"){if(h=="\r"&&t[i+1]=="\n")i++;w.push(c);r.push(w);w=[];c=""}else c+=h}if(c||w.length){w.push(c);r.push(w)}return r}
+async function loadSheet(){if(!SHEET_URL)return;try{const rows=csv(await(await fetch(SHEET_URL,{cache:"no-store"})).text()).slice(1).filter(r=>r[0]&&r[0].trim()),
+n=rows.map(r=>{const ci=CATS.indexOf((r[3]||"").trim());return{id:r[0].trim(),th:r[1]||"",en:r[2]||"",cat:ci<0?0:ci,em:r[4]||"🍀",pr:+r[5]||0,un:r[6]||"ชิ้น",st:Math.max(0,Math.floor(+r[7]||0)),ok:+r[8]?1:0,ft:+r[9]?1:0,pk:(r[10]||"").split("|").filter(Boolean).map((s,i)=>{const[a,b]=s.split(":");return{n:PN[i]||"แพ็กพิเศษ",q:+a,p:+b}}).filter(k=>k.q>0&&k.p>=0)}});
+if(!n.length)return;it.length=0;it.push(...n);ALL.length=0;ALL.push(...it,...sp);cart=cart.filter(l=>by(l.id)&&(l.k<0||by(l.id).pk[l.k]));sv();nav();if(view=="shop")rgrid()}catch(e){}}
+nav();rcats();rgrid();loadSheet();
+</script></body></html>
